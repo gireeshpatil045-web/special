@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+    overflow:hidden;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.06), transparent 18%),
+                radial-gradient(circle at bottom right, rgba(255, 145, 255, 0.08), transparent 16%),
+                linear-gradient(135deg, #2d1c56, #3e1d79 35%, #17062c 100%);
+    background-size:400% 400%;
+    animation:bgMove 18s infinite alternate;
+    color: #f8f4ff;
+}
+
+@keyframes bgMove{0%{background-position:left}100%{background-position:right}}
+
+/* Countdown */
+#countScreen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2rem;z-index:100}
+#count{font-size:clamp(4rem,14vw,10rem);font-weight:700;letter-spacing:0.06em;line-height:0.9;
+    background:linear-gradient(180deg,#ffb6ff,#ff7faa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 0 40px rgba(255,255,255,0.9),0 0 120px rgba(255,153,214,0.35)}
+#loadingText{margin-top:1.25rem;font-size:1.4rem;color:#ffd7f1;display:none;animation:blink 1.3s infinite}
+
+@keyframes blink{50%{opacity:0.3}}
+
+/* Main */
+#main{display:none;width:100%;height:100vh;position:relative;overflow:hidden}
+
+/* Stars / balloons / confetti (kept from original) */
+.star{position:absolute;color:rgba(255,255,255,0.9);animation:twinkle 2.5s infinite}
+@keyframes twinkle{50%{opacity:0.25;transform:scale(1.25)}}
+.balloon{position:absolute;top:-120px;font-size:60px;animation:floatDown linear infinite;transform-origin:center;will-change:transform,opacity}
+@keyframes floatDown{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:1}20%{transform:translateY(18vh) translateX(12px) rotate(8deg)}40%{transform:translateY(36vh) translateX(-10px) rotate(-6deg)}60%{transform:translateY(62vh) translateX(8px) rotate(10deg)}80%{transform:translateY(92vh) translateX(-6px) rotate(-8deg)}100%{transform:translateY(120vh) translateX(10px) rotate(360deg);opacity:0.88}}
+.confetti{position:absolute;border-radius:50%;animation:fall linear infinite;mix-blend-mode:screen;will-change:transform,opacity}
+@keyframes fall{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0.98}25%{transform:translateY(24vh) translateX(8px) rotate(60deg)}50%{transform:translateY(54vh) translateX(-12px) rotate(120deg)}75%{transform:translateY(88vh) translateX(6px) rotate(200deg)}100%{transform:translateY(120vh) translateX(-4px) rotate(360deg);opacity:0.85}}
+
+/* Headline / panels */
+.centerBox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:50}
+.title{font-size:4.5rem;font-family:'Mochiy Pop One',sans-serif;color:#ffd1f9;text-shadow:0 0 20px rgba(255,182,193,0.9)}
+.subtitle{margin-top:1rem;font-size:1.6rem;color:#fff;opacity:0.95}
+.msg{margin-top:1.5rem;font-size:1.05rem;line-height:1.8;background:rgba(255,255,255,0.06);padding:1.25rem;border-radius:1rem;border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(8px);color:#fff}
+
+.bottom{position:absolute;bottom:20px;width:100%;text-align:center;color:#f8f4ff;font-size:1.25rem;opacity:0.9}
+</style>
+
+</head>
+<body>
+
+<div id="countScreen">
+
+    <div id="count">3</div>
+
+    <div id="loadingText">
+        🎁 Loading Your Birthday Surprise... 🎁
+    </div>
+
+</div>
+
+<div id="main">
+
+    <div class="centerBox">
+
+        <div class="title">
+            🎉 HAPPY BIRTHDAY 🎉
+        </div>
+
+        <div class="subtitle">
+            🎂✨💖🎈🎊🌸🎁
+        </div>
+
+        <div class="msg">
+
+            ❤️ Wishing You Endless Happiness ❤️
+
+            <br><br>
+
+            🌸 May your smile shine brighter than the stars.<br>
+
+            🎂 May every dream come true.<br>
+
+            💖 May your life be filled with love and success.<br>
+
+            🌹 Stay happy... Stay blessed... Stay amazing! 🌹
+
+            <br><br>
+
+            🎁✨ Have a Wonderful Birthday ✨🎁
+
+        </div>
+
+    </div>
+
+    <div class="bottom">
+        🎊🎈💝✨🎂🎉🥳💖🌸
+    </div>
+
+</div>
+
+<script>
+
+let number = 3;
+
+const count = document.getElementById("count");
+const loading = document.getElementById("loadingText");
+const countScreen = document.getElementById("countScreen");
+const main = document.getElementById("main");
+
+let interval = setInterval(()=>{
+
+    number--;
+
+    if(number>=0){
+        count.innerHTML=number;
+    }
+
+    if(number<0){
+
+        clearInterval(interval);
+
+        count.style.display="none";
+
+        loading.style.display="block";
+
+        setTimeout(()=>{
+
+            countScreen.style.display="none";
+
+            main.style.display="block";
+
+            createStars();
+            createBalloons();
+            createConfetti();
+
+        },4000);
+
+    }
+
+},1000);
+
+
+/* Stars */
+
+function createStars(){
+    for(let i=0;i<120;i++){
+        let s=document.createElement('div');
+        s.className='star';
+        s.innerHTML='✨';
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = Math.random()*100 + '%';
+        s.style.fontSize = (10 + Math.random()*20) + 'px';
+        s.style.animationDuration = (1 + Math.random()*3) + 's';
+        document.getElementById('main').appendChild(s);
+    }
+}
+
+/* Balloons */
+
+function createBalloons(){
+
+    let emojis=["🎈","🎈","🎈","💖","🎀","🎉","🎊","🎁","🌸"];
+
+    for(let i=0;i<35;i++){
+        let b=document.createElement('div');
+        b.className='balloon';
+        b.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        const startEl = document.querySelector('.centerBox') || document.querySelector('header') || document.body;
+        const rect = startEl.getBoundingClientRect();
+        const startTop = rect.top + window.scrollY;
+        b.style.top = (startTop + Math.random()*Math.max(rect.height,80)) + 'px';
+        b.style.left = Math.random()*100 + '%';
+        // slower, petal-like fall durations
+        b.style.animationName = 'floatDown';
+        b.style.animationDuration = (12 + Math.random()*16) + 's';
+        b.style.animationDelay = Math.random()*6 + 's';
+        b.style.fontSize = (35 + Math.random()*50) + 'px';
+        document.getElementById('main').appendChild(b);
+    }
+
+}
+
+/* Confetti */
+
+function createConfetti(){
+
+    let colors=[
+    "#ff0",
+    "#0ff",
+    "#0f0",
+    "#fff",
+    "#f00",
+    "#ff69b4",
+    "#00f",
+    "orange"
+    ];
+
+
+    const startEl = document.querySelector('.centerBox') || document.querySelector('header') || document.body;
+    const rect = startEl.getBoundingClientRect();
+    const startTop = rect.top + window.scrollY;
+    for(let i=0;i<250;i++){
+        let c=document.createElement('div');
+        c.className='confetti';
+        c.style.top = (startTop + Math.random()*Math.max(rect.height,60)) + 'px';
+        c.style.left = Math.random()*100 + '%';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        // slower confetti / petal pieces
+        c.style.animationDuration = (8 + Math.random()*8) + 's';
+        c.style.animationDelay = Math.random()*6 + 's';
+        c.style.width = (5 + Math.random()*10) + 'px';
+        c.style.height = (5 + Math.random()*10) + 'px';
+        document.getElementById('main').appendChild(c);
+    }
+
+}
+
+</script>
+
+</body>
+</html>
